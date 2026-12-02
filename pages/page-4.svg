@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="595" height="842" viewBox="0 0 595 842">
+  <rect width="595" height="842" fill="#fdfbf7"/>
+  <rect x="60" y="70" width="475" height="260" rx="4" fill="#e6d3e0"/>
+  <text x="297.5" y="228" text-anchor="middle" font-family="Georgia, serif" font-size="120" fill="#ffffff" opacity=".9">4</text>
+  <text x="60" y="395" font-family="Georgia, serif" font-size="32" fill="#2f3a40">Conclusion</text>
+  <line x1="60" y1="415" x2="140" y2="415" stroke="#8a6d4b" stroke-width="2"/>
+  <g fill="#d9d4cc">
+    <rect x="60" y="450" width="475" height="9" rx="4.5"/>
+    <rect x="60" y="474" width="455" height="9" rx="4.5"/>
+    <rect x="60" y="498" width="470" height="9" rx="4.5"/>
+    <rect x="60" y="522" width="380" height="9" rx="4.5"/>
+    <rect x="60" y="566" width="475" height="9" rx="4.5"/>
+    <rect x="60" y="590" width="440" height="9" rx="4.5"/>
+    <rect x="60" y="614" width="465" height="9" rx="4.5"/>
+    <rect x="60" y="638" width="300" height="9" rx="4.5"/>
+    <rect x="60" y="682" width="475" height="9" rx="4.5"/>
+    <rect x="60" y="706" width="420" height="9" rx="4.5"/>
+  </g>
+  <text x="297.5" y="800" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#9a9187">— 4 —</text>
+</svg>

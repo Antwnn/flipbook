@@ -1,0 +1,19 @@
+{
+  "titre": "The Aiki Rulebook",
+  "largeur": 1200,
+  "hauteur": 1620,
+  "cover": "pages/couverture.png",
+  "pages": [
+    "pages/page-1.png",
+    "pages/page-2.png",
+    "pages/page-3.png",
+    "pages/page-4.png",
+    "pages/page-5.png",
+    "pages/page-6.png",
+    "pages/page-7.png",
+    "pages/page-8.png",
+    "pages/page-9.png",
+    "pages/page-10.png"
+  ],
+  "dosCover": "pages/dos.png"
+}

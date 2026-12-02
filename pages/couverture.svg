@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="595" height="842" viewBox="0 0 595 842">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2f4a5c"/>
+      <stop offset="1" stop-color="#1b2b36"/>
+    </linearGradient>
+  </defs>
+  <rect width="595" height="842" fill="url(#g)"/>
+  <rect x="36" y="36" width="523" height="770" fill="none" stroke="#c9a96e" stroke-width="1.5"/>
+  <rect x="46" y="46" width="503" height="750" fill="none" stroke="#c9a96e" stroke-width="0.6"/>
+  <circle cx="297.5" cy="330" r="70" fill="none" stroke="#c9a96e" stroke-width="1.5"/>
+  <path d="M262 330 L297.5 290 L333 330 L297.5 370 Z" fill="#c9a96e" opacity=".85"/>
+  <text x="297.5" y="500" text-anchor="middle" font-family="Georgia, serif" font-size="48" fill="#f2e8d5" letter-spacing="2">Mon flipbook</text>
+  <line x1="227" y1="530" x2="368" y2="530" stroke="#c9a96e" stroke-width="1"/>
+  <text x="297.5" y="568" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="20" fill="#d8c8a8">Couverture de démonstration</text>
+  <text x="297.5" y="760" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#c9a96e" letter-spacing="4">ÉDITION 2026</text>
+</svg>
