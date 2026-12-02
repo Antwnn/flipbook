@@ -53,7 +53,7 @@ Les formats d'image acceptés sont JPG, PNG, WEBP et SVG. Rangez toujours vos im
 
 En bas de l'écran, cliquez sur le bouton en forme de page avec un « + », puis choisissez une ou plusieurs images **PNG ou JPG**. Les autres formats sont ignorés. Les pages s'ajoutent à la fin du livre, juste avant la 4e de couverture.
 
-⚠️ Ces pages **ne sont pas enregistrées** : elles disparaissent dès qu'on recharge la page. C'est pratique pour voir le rendu d'une nouvelle page. Pour l'ajouter pour de bon, suivez la méthode ci-dessous. Pour les retirer sans recharger, ouvrez les miniatures (bouton aux 4 carrés) et cliquez sur « Retirer les pages ajoutées ».
+⚠️ Ces pages **ne sont pas enregistrées** : elles disparaissent dès qu'on recharge la page. C'est pratique pour voir le rendu d'une nouvelle page. Pour l'ajouter pour de bon, suivez la méthode ci-dessous.
 
 **Ajouter une page pour de bon**
 
@@ -159,11 +159,9 @@ Une connexion internet est nécessaire : le moteur 3D (Three.js) est chargé dep
 | Tourner les pages | Flèches en bas de l'écran, flèches ← → du clavier, clic sur une page (à droite : page suivante, à gauche : précédente), ou attraper le bord d'une page et la tirer. Sur téléphone : balayer rapidement du doigt ou toucher la page |
 | Faire pivoter le livre | Cliquer-glisser (ou glisser du doigt) n'importe où ailleurs que sur le bord des pages. Le livre reste toujours au centre |
 | Zoomer | Molette de la souris, ou pincer avec deux doigts |
-| Recentrer la vue | Bouton flèche circulaire, ou double-clic sur le fond noir |
+| Recentrer la vue | Double-clic sur le fond noir (double tape sur téléphone) |
 | Aller au début / à la fin | Touches Début / Fin du clavier |
-| Aller à une page précise | Bouton miniatures (les 4 carrés), puis clic sur la page |
-| Plein écran | Bouton aux 4 coins (non disponible sur iPhone) |
-| Son de page | Bouton haut-parleur (coupé par défaut) |
+| Aller à une page précise | Ajouter `#page=5` à la fin de l'adresse, par exemple |
 | Partager une page | L'adresse se met à jour toute seule (ex : `…/#page=5`). Copiez-la et envoyez-la : le livre s'ouvrira directement sur cette page. |
 
 Sur ordinateur le livre s'affiche en double page ; sur téléphone, il se décale pour centrer une page à la fois.

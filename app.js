@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Flipbook — interface (contrôles, miniatures, son, lien vers une page)
+   Flipbook — interface (navigation, ajout de pages, lien vers une page)
    Tout le contenu vient de flipbook.json : inutile de modifier ce fichier.
    ========================================================================== */
 
@@ -24,9 +24,6 @@ const els = {
   hint: document.getElementById('hint'),
   toast: document.getElementById('toast'),
   controls: document.getElementById('controls'),
-  thumbs: document.getElementById('thumbs'),
-  thumbsList: document.getElementById('thumbs-list'),
-  clearAdded: document.getElementById('btn-clear-added'),
   indicator: document.getElementById('indicator'),
   prev: document.getElementById('btn-prev'),
   next: document.getElementById('btn-next'),
@@ -37,11 +34,7 @@ const els = {
   addList: document.getElementById('add-list'),
   addNote: document.getElementById('add-note'),
   addCancel: document.getElementById('add-cancel'),
-  addConfirm: document.getElementById('add-confirm'),
-  thumbsBtn: document.getElementById('btn-thumbs'),
-  resetBtn: document.getElementById('btn-reset'),
-  soundBtn: document.getElementById('btn-sound'),
-  fullscreenBtn: document.getElementById('btn-fullscreen')
+  addConfirm: document.getElementById('add-confirm')
 };
 
 let Book3D = null;
@@ -53,9 +46,6 @@ let ratio = DEFAULT_WIDTH / DEFAULT_HEIGHT;
 let landscape = true;   // double page (true) ou une page à la fois (false)
 let flipped = 0;        // nombre de feuilles tournées
 let current = 0;        // première page visible
-let soundOn = false;
-let audioCtx = null;
-let noiseBuffer = null;
 
 init();
 
@@ -120,9 +110,6 @@ function startBook(startIndex) {
     return false;
   }
 
-  els.thumbsList.textContent = '';
-  buildThumbnails();
-  els.clearAdded.hidden = addedPages.length === 0;
   landscape = isLandscape(els.scene.clientWidth, els.scene.clientHeight);
   flipped = 0;
   current = 0;
@@ -212,10 +199,8 @@ function setPage(p, animate = true) {
 }
 
 function apply(f, animate) {
-  const turned = f !== flipped;
   flipped = f;
   book.setState({ flipped: f, focus: focusSide(), landscape: landscape }, animate);
-  if (turned && animate) playFlipSound();
   updateUI();
 }
 
@@ -230,7 +215,6 @@ function updateUI() {
   els.next.disabled = visible[visible.length - 1] >= total - 1;
 
   history.replaceState(null, '', '#page=' + (visible[0] + 1));
-  updateThumbnails(visible);
 }
 
 function pageFromHash() {
@@ -239,156 +223,16 @@ function pageFromHash() {
   return clamp(parseInt(match[1], 10) - 1, 0, pages.length - 1);
 }
 
-// --- Miniatures ------------------------------------------------------------
-
-function buildThumbnails() {
-  const thumbWidth = Math.round(76 * ratio);
-  pages.forEach((page, i) => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'thumb';
-    btn.title = 'Aller à la page ' + (i + 1);
-    btn.setAttribute('aria-label', 'Aller à la page ' + (i + 1));
-
-    const frame = document.createElement('span');
-    frame.className = 'thumb__img';
-    frame.style.width = thumbWidth + 'px';
-    if (page.src) frame.appendChild(createThumbImage(page.src));
-
-    const label = document.createElement('span');
-    label.textContent = i + 1;
-
-    btn.appendChild(frame);
-    btn.appendChild(label);
-    btn.addEventListener('click', () => goTo(i));
-    els.thumbsList.appendChild(btn);
-  });
-}
-
-function createThumbImage(src) {
-  const img = document.createElement('img');
-  img.alt = '';
-  img.draggable = false;
-  img.addEventListener('error', () => {
-    const missing = document.createElement('span');
-    missing.className = 'page-missing';
-    missing.textContent = 'Page introuvable';
-    img.replaceWith(missing);
-  }, { once: true });
-  img.src = src;
-  return img;
-}
-
-function updateThumbnails(visible) {
-  const items = els.thumbsList.children;
-  for (let i = 0; i < items.length; i++) {
-    items[i].classList.toggle('is-active', visible.indexOf(i) !== -1);
-  }
-  if (!els.thumbs.hidden && items[visible[0]]) {
-    items[visible[0]].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-  }
-}
-
-function toggleThumbnails() {
-  const open = els.thumbs.hidden;
-  els.thumbs.hidden = !open;
-  els.thumbsBtn.setAttribute('aria-pressed', String(open));
-  setLabel(els.thumbsBtn, open ? 'Masquer les miniatures' : 'Afficher les miniatures');
-  if (open) updateThumbnails(visiblePages());
-}
-
-// --- Son -------------------------------------------------------------------
-
-function toggleSound() {
-  soundOn = !soundOn;
-  if (soundOn && !audioCtx) {
-    const Ctx = window.AudioContext || window.webkitAudioContext;
-    if (Ctx) audioCtx = new Ctx();
-  }
-  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-  els.soundBtn.setAttribute('aria-pressed', String(soundOn));
-  setLabel(els.soundBtn, soundOn ? 'Couper le son' : 'Activer le son');
-}
-
-// Bruissement de papier synthétisé (aucun fichier audio nécessaire)
-function playFlipSound() {
-  if (!soundOn || !audioCtx) return;
-  const ctx = audioCtx;
-  const now = ctx.currentTime;
-  const duration = 0.45;
-
-  if (!noiseBuffer) {
-    noiseBuffer = ctx.createBuffer(1, Math.floor(ctx.sampleRate * duration), ctx.sampleRate);
-    const data = noiseBuffer.getChannelData(0);
-    for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
-  }
-
-  const source = ctx.createBufferSource();
-  source.buffer = noiseBuffer;
-
-  const filter = ctx.createBiquadFilter();
-  filter.type = 'bandpass';
-  filter.Q.value = 0.7;
-  filter.frequency.setValueAtTime(700, now);
-  filter.frequency.exponentialRampToValueAtTime(3200, now + duration * 0.7);
-
-  const gain = ctx.createGain();
-  gain.gain.setValueAtTime(0.0001, now);
-  gain.gain.exponentialRampToValueAtTime(0.12, now + 0.07);
-  gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-
-  source.connect(filter);
-  filter.connect(gain);
-  gain.connect(ctx.destination);
-  source.start(now);
-  source.stop(now + duration);
-}
-
-// --- Plein écran -----------------------------------------------------------
-
-function isFullscreen() {
-  return !!(document.fullscreenElement || document.webkitFullscreenElement);
-}
-
-function toggleFullscreen() {
-  const root = document.documentElement;
-  if (isFullscreen()) {
-    (document.exitFullscreen || document.webkitExitFullscreen).call(document);
-  } else {
-    const request = (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
-    // Le navigateur peut refuser le plein écran : on ignore simplement le refus
-    if (request && request.catch) request.catch(() => {});
-  }
-}
-
-function onFullscreenChange() {
-  const on = isFullscreen();
-  document.body.classList.toggle('is-fullscreen', on);
-  setLabel(els.fullscreenBtn, on ? 'Quitter le plein écran' : 'Plein écran');
-}
-
 // --- Contrôles -------------------------------------------------------------
 
 function bindControls() {
   els.prev.addEventListener('click', prev);
   els.next.addEventListener('click', next);
-  els.thumbsBtn.addEventListener('click', toggleThumbnails);
-  els.resetBtn.addEventListener('click', () => book.resetView());
-  els.soundBtn.addEventListener('click', toggleSound);
 
   els.addBtn.addEventListener('click', () => els.addInput.click());
   els.addInput.addEventListener('change', onImagesChosen);
   els.addCancel.addEventListener('click', () => els.addDialog.close());
   els.addConfirm.addEventListener('click', confirmAddPages);
-  els.clearAdded.addEventListener('click', clearAddedPages);
-
-  if (document.fullscreenEnabled || document.webkitFullscreenEnabled) {
-    els.fullscreenBtn.addEventListener('click', toggleFullscreen);
-    document.addEventListener('fullscreenchange', onFullscreenChange);
-    document.addEventListener('webkitfullscreenchange', onFullscreenChange);
-  } else {
-    els.fullscreenBtn.hidden = true;
-  }
 
   document.addEventListener('keydown', (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey || els.addDialog.open) return;
@@ -473,13 +317,6 @@ function confirmAddPages() {
   showToast(count + (count > 1 ? ' pages ajoutées' : ' page ajoutée') + ' (jusqu\'au rechargement de la page).');
 }
 
-function clearAddedPages() {
-  addedPages.forEach((page) => URL.revokeObjectURL(page.src));
-  addedPages = [];
-  startBook(0);
-  showToast('Les pages ajoutées ont été retirées.');
-}
-
 let toastTimer = null;
 
 function showToast(text) {
@@ -498,11 +335,6 @@ function showHint() {
     : 'Glissez pour faire pivoter le livre · Cliquez sur une page ou tirez son coin pour la tourner';
   els.hint.hidden = false;
   setTimeout(() => els.hint.classList.add('is-hidden'), 5000);
-}
-
-function setLabel(btn, text) {
-  btn.title = text;
-  btn.setAttribute('aria-label', text);
 }
 
 function showMessage(text) {
